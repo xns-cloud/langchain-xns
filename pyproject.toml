@@ -39,7 +39,16 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+# Consumer packages are test-only: langchain-xns itself depends on
+# langchain-core alone. tests/test_langchain_integration.py skips whatever is
+# absent, so a bare `pip install -e ".[test]"` minus these still passes.
+test = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "langchain-classic>=1,<2",
+    "langchain-text-splitters>=0.3",
+    "numpy>=1.26",
+]
 
 [project.urls]
 Homepage = "https://xns.tech"
@@ -53,6 +62,7 @@ packages = ["langchain_xns"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+asyncio_mode = "auto"
 markers = [
     "live: exercises a real XNS Relayer endpoint (requires XNS_TEST_ENDPOINT)",
 ]

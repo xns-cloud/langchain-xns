@@ -106,11 +106,28 @@ bytes reach a parser without a decode step.
 ## `XNSByteStore` — a ByteStore for caches and multi-vector retrieval
 
 ```python
-from langchain.embeddings import CacheBackedEmbeddings
+from langchain_classic.embeddings import CacheBackedEmbeddings
 from langchain_xns import XNSByteStore
 
 store = XNSByteStore("agent-cache", prefix="embeddings/")
-embedder = CacheBackedEmbeddings.from_bytes_store(underlying_embeddings, store)
+embedder = CacheBackedEmbeddings.from_bytes_store(
+    underlying_embeddings, store, namespace="text-embedding-3-small", key_encoder="sha256"
+)
+```
+
+As of LangChain 1.x, `CacheBackedEmbeddings` ships in `langchain-classic`, not `langchain`.
+`key_encoder` defaults to SHA-1 and warns; pass `"sha256"` to silence it.
+
+It also works as the document store behind a retriever:
+
+```python
+from langchain_classic.retrievers.multi_vector import MultiVectorRetriever
+
+retriever = MultiVectorRetriever(
+    vectorstore=vectorstore,
+    byte_store=XNSByteStore("parents", prefix="mv/"),
+    id_key="doc_id",
+)
 ```
 
 Implements the full `BaseStore[str, bytes]` contract — `mget`, `mset`, `mdelete`, `yield_keys`.
