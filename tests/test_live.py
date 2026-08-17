@@ -117,11 +117,40 @@ def test_byte_store_full_contract(bucket):
     assert store.mget(["a", "b"]) == [None, b"two"]
 
 
-def test_virtual_hosted_addressing_is_reachable_or_reports_why(bucket):
-    """XNS supports both addressing styles; record which one this endpoint serves."""
+def test_virtual_hosted_addressing(bucket):
+    """Exercise addressing_style='virtual' against the endpoint under test.
+
+    botocore silently falls back to path-style when the endpoint host is a bare
+    IP, because a bucket name cannot be prefixed onto one. Against such an
+    endpoint this asserts the fallback rather than pretending it proved
+    virtual-hosted addressing — that needs a DNS-resolvable endpoint with a
+    wildcard record, which a bring-up box does not have.
+    """
+    import ipaddress
+    from urllib.parse import urlparse
+
     name, client = bucket
     client.put_object(Bucket=name, Key="vh/a.txt", Body=b"x")
 
-    docs = XNSLoader(name, "vh/", addressing_style="virtual").load()
+    loader = XNSLoader(name, "vh/", addressing_style="virtual")
+
+    sent: list[str] = []
+    loader.client.meta.events.register(
+        "before-send.s3", lambda request, **kwargs: sent.append(request.url)
+    )
+    docs = loader.load()
 
     assert [d.page_content for d in docs] == ["x"]
+    assert sent, "no request was observed"
+
+    host = urlparse(resolve_config().endpoint).hostname or ""
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        assert all(f"//{name}." in url for url in sent), (
+            f"expected virtual-hosted URLs for {name}, saw {sent[:2]}"
+        )
+    else:
+        assert all(f"/{name}" in url for url in sent), (
+            f"expected path-style fallback on an IP endpoint, saw {sent[:2]}"
+        )
