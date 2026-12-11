@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-xns"
-version = "0.1.1"
-description = "LangChain document loaders and byte store for XNS — S3-compatible object storage on the $12 plan: $12.00 per TB per month (1 TB = 1024 GB), unlimited downloads, no request fees, 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it."
+version = "0.1.2"
+description = "LangChain document loaders and byte store for XNS — S3-compatible object storage. The $6 plan: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. The $12 plan: $12.00 per TB per month, unlimited downloads, no request fees. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it. Both: 30-day minimum retention, no early-delete fee."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
