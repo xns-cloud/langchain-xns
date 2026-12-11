@@ -5,6 +5,13 @@ All notable changes to `langchain-xns` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-10
+
+### Changed
+
+- Package description, docstrings and README name the XNS $12 plan and its terms; the
+  `zero-egress` keyword is removed.
+
 ## [0.1.0] - 2026-08-17
 
 Initial release.
@@ -30,4 +37,5 @@ Initial release.
   during bring-up. `addressing_style="virtual"` selects virtual-hosted.
 - `user_agent_extra` identifying `langchain-xns` and its version on every request.
 
+[0.1.1]: https://github.com/xns-cloud/langchain-xns/releases/tag/v0.1.1
 [0.1.0]: https://github.com/xns-cloud/langchain-xns/releases/tag/v0.1.0

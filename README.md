@@ -1,8 +1,14 @@
 # langchain-xns
 
 LangChain document loaders and a `ByteStore` for **XNS** — S3-compatible, distributed object
-storage with **$0 egress**. Reading your data back is free, at any volume, so the retrieval
-side of a RAG or agent pipeline costs nothing to run repeatedly.
+storage on the **$12 plan**.
+
+The $12 plan: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it.
+
+On the $12 plan, running the retrieval side of a RAG or agent pipeline repeatedly adds no
+download or request fee.
+
+See [xns.tech/ai-agent-storage](https://xns.tech/ai-agent-storage) for the $12 plan and [xns.tech/pricing](https://xns.tech/pricing) for pricing.
 
 ```bash
 pip install langchain-xns
@@ -134,16 +140,16 @@ Implements the full `BaseStore[str, bytes]` contract — `mget`, `mset`, `mdelet
 `mget` returns `None` for absent keys (it does not raise); other errors propagate. `mdelete`
 batches at S3's 1000-key limit. `prefix` namespaces a store so several can share one bucket.
 
-Because reads are unmetered on XNS, there is no cost argument for stacking a local cache in
-front of this store — the usual reason to do that is egress billing.
+On the XNS $12 plan downloads carry no download or request fee, so there is no cost argument for
+a local cache in front of this store.
 
 ## Multimodal and checkpoint workloads
 
 The pipelines this is built for re-read the same bytes many times: a video re-processed into
 transcription and then embedding models, a checkpoint pulled to a fresh GPU host on every run,
 an eval suite replayed against a growing corpus. On egress-billed storage, each pass is charged.
-On XNS it is not, which is why `XNSByteStore` deliberately has no cache layer and `XNSLoader`
-re-reads rather than mirroring to local disk.
+On the XNS $12 plan it is not, which is why `XNSByteStore` deliberately has no cache layer and
+`XNSLoader` re-reads rather than mirroring to local disk.
 
 ## Compatibility
 
