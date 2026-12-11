@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-xns"
-version = "0.1.0"
-description = "LangChain document loaders and byte store for XNS — S3-compatible object storage with $0 egress"
+version = "0.1.1"
+description = "LangChain document loaders and byte store for XNS — S3-compatible object storage on the $12 plan: $12.00 per TB per month (1 TB = 1024 GB), unlimited downloads, no request fees, 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -19,7 +19,6 @@ keywords = [
     "rag",
     "document-loader",
     "bytestore",
-    "zero-egress",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
