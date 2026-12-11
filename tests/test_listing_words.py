@@ -13,7 +13,12 @@ from langchain_xns import XNSByteStore
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
-TERMS = ("$12 plan", "$12.00 per TB per month", "1 TB = 1024 GB", "30-day minimum retention")
+TERMS = ("$12 plan", "$12.00 per TB per month", "1 TB = 1024 GB", "30-day minimum retention",
+    "Unlimited downloads",
+    "No request fees",
+    "Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other "
+    "customers at risk, we'll contact you and may limit it.",
+)
 RETIRED = ("$0 egress", "zero-egress", "unmetered", "free, at any volume", "On XNS it is not")
 
 
@@ -48,7 +53,8 @@ ALL_TEXTS = {
 @pytest.mark.parametrize("term", TERMS)
 @pytest.mark.parametrize("where", FULL_TEXTS)
 def test_full_texts_name_the_plan_and_its_terms(where, term):
-    assert term in FULL_TEXTS[where]
+    # Case-insensitive: the package description carries the terms mid-sentence in lower case.
+    assert term.lower() in FULL_TEXTS[where].lower()
 
 
 @pytest.mark.parametrize("phrase", RETIRED)
