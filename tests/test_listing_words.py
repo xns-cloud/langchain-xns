@@ -1,4 +1,4 @@
-"""The published texts name the $12 plan and its terms, and nothing broader."""
+"""The published texts name both plans and their terms, and nothing broader."""
 
 from __future__ import annotations
 
@@ -13,12 +13,24 @@ from langchain_xns import XNSByteStore
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
-TERMS = ("$12 plan", "$12.00 per TB per month", "1 TB = 1024 GB", "30-day minimum retention",
+TERMS = (
+    "$6 plan",
+    "$6.00 per TB per month",
+    "100 GB free tier for new accounts",
+    "$12 plan",
+    "$12.00 per TB per month",
+    "1 TB = 1024 GB",
+    "30-day minimum retention",
     "Unlimited downloads",
     "No request fees",
     "Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other "
     "customers at risk, we'll contact you and may limit it.",
 )
+CHOICE = (
+    "Choose the $6 plan for backups, archives and trying XNS out. "
+    "Choose the $12 plan for data you read often, such as AI agents and RAG."
+)
+SUMMARY_LIMIT = 512  # PyPI refuses a longer package description
 RETIRED = ("$0 egress", "zero-egress", "unmetered", "free, at any volume", "On XNS it is not")
 
 
@@ -52,9 +64,18 @@ ALL_TEXTS = {
 
 @pytest.mark.parametrize("term", TERMS)
 @pytest.mark.parametrize("where", FULL_TEXTS)
-def test_full_texts_name_the_plan_and_its_terms(where, term):
+def test_full_texts_name_both_plans_and_their_terms(where, term):
     # Case-insensitive: the package description carries the terms mid-sentence in lower case.
     assert term.lower() in FULL_TEXTS[where].lower()
+
+
+@pytest.mark.parametrize("where", ["README", "module docstring"])
+def test_long_texts_say_which_plan_suits_whom(where):
+    assert CHOICE in FULL_TEXTS[where]
+
+
+def test_package_description_fits_pypi():
+    assert 0 < len(project_field("description")) <= SUMMARY_LIMIT
 
 
 @pytest.mark.parametrize("phrase", RETIRED)
@@ -65,5 +86,5 @@ def test_no_text_claims_free_reads_for_all_of_xns(where, phrase):
 
 
 def test_version_matches_pyproject():
-    assert langchain_xns.__version__ == "0.1.1"
+    assert langchain_xns.__version__ == "0.1.2"
     assert project_field("version") == langchain_xns.__version__
