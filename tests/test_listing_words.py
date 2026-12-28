@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 TERMS = (
-    "$6 plan",
+    "XNS Hold",
     "$6.00 per TB per month",
     "100 GB free tier for new accounts",
-    "$12 plan",
+    "XNS Flow",
     "$12.00 per TB per month",
     "1 TB = 1024 GB",
     "30-day minimum retention",
@@ -27,11 +27,19 @@ TERMS = (
     "customers at risk, we'll contact you and may limit it.",
 )
 CHOICE = (
-    "Choose the $6 plan for backups, archives and trying XNS out. "
-    "Choose the $12 plan for data you read often, such as AI agents and RAG."
+    "Choose XNS Flow for data you read often, such as AI agents and RAG. "
+    "Choose XNS Hold for backups, archives and trying XNS out."
 )
 SUMMARY_LIMIT = 512  # PyPI refuses a longer package description
-RETIRED = ("$0 egress", "zero-egress", "unmetered", "free, at any volume", "On XNS it is not")
+RETIRED = (
+    "$6 plan",
+    "$12 plan",
+    "$0 egress",
+    "zero-egress",
+    "unmetered",
+    "free, at any volume",
+    "On XNS it is not",
+)
 
 
 def one_line(text: str) -> str:
@@ -86,5 +94,5 @@ def test_no_text_claims_free_reads_for_all_of_xns(where, phrase):
 
 
 def test_version_matches_pyproject():
-    assert langchain_xns.__version__ == "0.1.2"
+    assert langchain_xns.__version__ == "0.1.3"
     assert project_field("version") == langchain_xns.__version__
