@@ -12,6 +12,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Package description, docstring and README open with what XNS is for, cloud storage for AI and
   agentic systems, and name the two plans, XNS Flow and XNS Hold.
 
+### Fixed
+
+- The `XNSByteStore` example imports `CacheBackedEmbeddings` from `langchain_classic`, where
+  LangChain 1.x keeps it.
+
 ## [0.1.2] - 2026-12-11
 
 ### Changed
@@ -51,6 +56,7 @@ Initial release.
   during bring-up. `addressing_style="virtual"` selects virtual-hosted.
 - `user_agent_extra` identifying `langchain-xns` and its version on every request.
 
+[0.1.3]: https://github.com/xns-cloud/langchain-xns/releases/tag/v0.1.3
 [0.1.2]: https://github.com/xns-cloud/langchain-xns/releases/tag/v0.1.2
 [0.1.1]: https://github.com/xns-cloud/langchain-xns/releases/tag/v0.1.1
 [0.1.0]: https://github.com/xns-cloud/langchain-xns/releases/tag/v0.1.0

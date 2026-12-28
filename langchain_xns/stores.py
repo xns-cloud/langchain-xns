@@ -31,7 +31,7 @@ class XNSByteStore(ByteStore):
     This is the store LangChain's caches, ``CacheBackedEmbeddings``, and
     ``MultiVectorRetriever`` expect::
 
-        from langchain.embeddings import CacheBackedEmbeddings
+        from langchain_classic.embeddings import CacheBackedEmbeddings
         from langchain_xns import XNSByteStore
 
         store = XNSByteStore("agent-cache", prefix="embeddings/")
