@@ -37,7 +37,7 @@ class XNSByteStore(ByteStore):
         store = XNSByteStore("agent-cache", prefix="embeddings/")
         embedder = CacheBackedEmbeddings.from_bytes_store(underlying, store)
 
-    On the XNS $12 plan downloads carry no download or request fee, so there is
+    On XNS Flow, downloads carry no download or request fee, so there is
     no cost argument for a local cache in front of this store.
 
     Args:

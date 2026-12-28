@@ -1,17 +1,17 @@
 # langchain-xns
 
-LangChain document loaders and a `ByteStore` for **XNS** — S3-compatible, distributed object
-storage with a **$6 plan** and a **$12 plan**. This package works the same on both.
+LangChain document loaders and a `ByteStore` for **XNS**, cloud storage for AI and agentic systems.
+It is S3-compatible object storage with two plans, and this package works the same on both.
 
-- The $6 plan: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee.
-- The $12 plan: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it.
+- XNS Flow: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee. Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it.
+- XNS Hold: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. Downloads are free up to 1x the data you store each month. 30-day minimum retention, no early-delete fee.
 
-Choose the $6 plan for backups, archives and trying XNS out. Choose the $12 plan for data you read often, such as AI agents and RAG.
+Choose XNS Flow for data you read often, such as AI agents and RAG. Choose XNS Hold for backups, archives and trying XNS out.
 
-On the $12 plan, running the retrieval side of a RAG or agent pipeline repeatedly adds no
+On XNS Flow, running the retrieval side of a RAG or agent pipeline repeatedly adds no
 download or request fee.
 
-See [xns.tech/pricing](https://xns.tech/pricing) for pricing and [xns.tech/ai-agent-storage](https://xns.tech/ai-agent-storage) for the $12 plan.
+See [xns.tech/pricing](https://xns.tech/pricing) for pricing and [xns.tech/ai-agent-storage](https://xns.tech/ai-agent-storage) for XNS Flow.
 
 ```bash
 pip install langchain-xns
@@ -143,7 +143,7 @@ Implements the full `BaseStore[str, bytes]` contract — `mget`, `mset`, `mdelet
 `mget` returns `None` for absent keys (it does not raise); other errors propagate. `mdelete`
 batches at S3's 1000-key limit. `prefix` namespaces a store so several can share one bucket.
 
-On the XNS $12 plan downloads carry no download or request fee, so there is no cost argument for
+On XNS Flow downloads carry no download or request fee, so there is no cost argument for
 a local cache in front of this store.
 
 ## Multimodal and checkpoint workloads
@@ -151,7 +151,7 @@ a local cache in front of this store.
 The pipelines this is built for re-read the same bytes many times: a video re-processed into
 transcription and then embedding models, a checkpoint pulled to a fresh GPU host on every run,
 an eval suite replayed against a growing corpus. On egress-billed storage, each pass is charged.
-On the XNS $12 plan it is not, which is why `XNSByteStore` deliberately has no cache layer and
+On XNS Flow it is not, which is why `XNSByteStore` deliberately has no cache layer and
 `XNSLoader` re-reads rather than mirroring to local disk.
 
 ## Compatibility
